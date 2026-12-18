@@ -1,14 +1,29 @@
-# Chess poster
+# Position Poster
 
-Poster for chess.irl №4, 12 May 2026, Greenpoint, Brooklyn.
+A poster generator for chess.irl №4 (12 May 2026, Greenpoint, Brooklyn) that sets an event title on the final position of a chess game.
 
-The poster sets one character of the title, in capitals, on each piece left on the board at the end of a Kasparov win whose final position has exactly as many pieces as the title has characters; punctuation rides with the letter before it. For CHESS.IRL №4, ten units, that is Kasparov–Kasimdzhanov, Batumi 2001, after 70.Ra8. The generator carries all 2,128 of his games from PGN Mentor (`games.json`, 1976 to 2021) in a dropdown, and switches to the longest fitting win whenever the title's length has no position in the chosen game. Spare piece squares take the date. The squares behind the type are tinted by how often each square was occupied during the game, in one tint or stepping through a palette (brown, amber, orange, blue) by use; hairline outlines are a switch, off by default. The info lines use the same squares on a smaller board at the bottom.
+Each character of the title, in capitals, is placed on one of the pieces left on the board. The generator picks the point in the game where the number of pieces matches the number of characters. For CHESS.IRL №4, ten characters, that is Kasparov–Kasimdzhanov, Batumi 2001, after 70.Ra8. If the title's length has no matching position in the chosen game, it switches to the longest win that fits. Spare squares carry the date, and the squares behind the type are tinted by how often each was occupied during the game.
+
+## Features
+
+- All 2,128 of Garry Kasparov's games from PGN Mentor (1976–2021), or paste any game as PGN
+- Title, info lines, typeface, tint pattern, ground color and format controls
+- Formats: Instagram post (1080 × 1350), Instagram story (1080 × 1920), A-series poster (1000 × 1414 before export scaling)
+- SVG and PNG export with fonts embedded
+
+## Run locally
+
+The fonts load over HTTP, so serve the folder rather than opening the file directly:
+
+```bash
+python3 -m http.server 4920
+```
+
+Then open http://localhost:4920. Games are replayed with chess.js, loaded from cdnjs.
 
 ## Files
 
-- `index.html` — Position Poster, the generator. Dark only, set after the reference site: black ground, regular weights, hairline rules, the swatch palette (blue #222FF4, brown #A06F46, amber #E79A3A, orange #E27631). The poster title is set in Ofform, embedded from `fonts/` so exports carry it; the tool and the title are set in Panell (seven widths); the date and info are a few lines of PP Mori Book laid over the bottom row of the board, like a list over big type, with the line breaks as typed and the title in the accent colour. The title picks the position in the game with as many pieces as it has characters (11 to 32 across the two Kasparov games). Formats: Instagram post 1080 × 1350, Instagram story 1080 × 1920, RA poster at the A-series ratio RA asks for, 1000 × 1414 before export scale. Ground swatches set the whole scheme on black, blue, brown, amber or orange; the canvas has the same `ground` option. Paste any game as PGN, type a title and info lines, pick type, pattern, colours and format, then export SVG or PNG. Replays the game with chess.js from cdnjs. Published as a Claude artifact: https://claude.ai/artifact/AzL2CbgQvpEJKtUChEy53i
-- `fonts/` — Trial files (Ofform, Serrif Light, Panell Regular in seven widths) and PP Mori Book. Trial fonts are for testing only. Trial licence: for testing only; swap for a licensed copy before printing.
-- `games.json` — Kasparov's games from PGN Mentor, one record each: players, event, site, date, result, moves, capture count, ply count.
-- `design/project/` — the hand-set poster as a Claude Design canvas: `Main.dc.html` (900 × 1200), `Mobile.dc.html` (1080 × 1920 story) and `canvas.json`, the canvas index. Canvas: https://claude.ai/artifact/SePfEwm6FGjnZUh2jFiZ6N
-
-The `.dc.html` files are Design Component pages and need the canvas runtime (`support.js`) to render; they are kept here as source.
+- `index.html`: the generator
+- `games.json`: Kasparov's games, one record each (players, event, site, date, result, moves, capture and ply counts)
+- `fonts/`: Ofform, Serrif Light, Panell (seven widths) and PP Mori. Ofform, Serrif and Panell are trial versions, licensed for testing only; replace them with licensed copies before printing or publishing.
+- `design/project/`: static layouts of the poster at 900 × 1200 and 1080 × 1920

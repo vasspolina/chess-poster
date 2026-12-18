@@ -2,7 +2,7 @@
 <title>Position Poster</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: black page in the manner of the reference site. A control column of ruled sections on the left,
+/* Layout: black page. A control column of ruled sections on the left,
    the poster on the right; one column on phones. Dark only, by design. */
 :root{
   --bg:#000000; --fg:#FFFFFF; --mute:#8C8C8C; --hair:#3A3A3A; --rule:#FFFFFF;
@@ -238,7 +238,7 @@ Greenpoint, Brooklyn.</textarea>
       </label>
       <label><span class="lbl">Square colours</span>
         <select id="squareColours">
-          <option value="palette">palette by use: brown, amber, orange, blue</option>
+          <option value="palette">Four-color palette by use: brown, amber, orange, blue</option>
           <option value="tint">One tint</option>
         </select>
       </label>
@@ -270,7 +270,7 @@ Greenpoint, Brooklyn.</textarea>
 
   <fieldset>
     <legend>Colour</legend>
-    <label><span class="lbl">Ground: one of the palette colours, with ink, tint and accent to match</span><span class="swatches grounds" id="grounds"></span></label>
+    <label><span class="lbl">Ground: one of the palette colors, with ink, tint and accent to match</span><span class="swatches grounds" id="grounds"></span></label>
     <div class="row">
       <label><span class="lbl">Tint</span><span class="color"><input type="color" id="tint" value="#222FF4"><input type="text" id="tintHex" value="#222FF4"></span><span class="swatches" data-for="tint"></span></label>
       <label><span class="lbl">Accent</span><span class="color"><input type="color" id="accent" value="#E27631"><input type="text" id="accentHex" value="#E27631"></span><span class="swatches" data-for="accent"></span></label>
@@ -353,7 +353,7 @@ Greenpoint, Brooklyn.</textarea>
   const PPMORI_STACK = "'PP Mori', 'Helvetica Neue', Helvetica, Arial, sans-serif";
   const faceStyle = document.createElement('style'); faceStyle.textContent = OFFORM_FACE + SERRIF_FACE + PPMORI_FACE + WIDTHS.map(PANELL_FACE).join(''); document.head.appendChild(faceStyle);
 
-  // ---------- palette (palette swatches) ----------
+  // ---------- palette: blue, brown, amber, orange ----------
   const PALETTE = [['#222FF4','Blue'],['#A06F46','Brown'],['#E79A3A','Amber'],['#E27631','Orange'],['#FFFFFF','White'],['#000000','Black']];
   document.querySelectorAll('.swatches[data-for]').forEach(wrap => {
     const id = wrap.dataset.for;
@@ -524,7 +524,7 @@ Greenpoint, Brooklyn.</textarea>
     const facesAt = parts.length; parts.push('');   // filled once the widths used are known
     if (s.bgOn) parts.push(`<rect width="${s.W}" height="${s.H}" fill="${esc(s.paper)}"/>`);
 
-    // squares, tinted by how often each was occupied; in palette mode the colour steps through the palette swatches by use
+    // squares, tinted by how often each was occupied; in palette mode the color steps through the four swatches by use
     const BANDS = ['#A06F46', '#E79A3A', '#E27631', '#222FF4'];
     const squareFill = d => s.squareColours === 'palette' ? BANDS[Math.min(3, Math.floor(d * 4 / Math.max(s.density, 0.2)))] : s.tint;
     if (s.pattern !== 'none'){
